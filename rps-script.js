@@ -8,56 +8,91 @@ playGame();
 //functions
 //human input are words
 function getHumanChoice() {
-    const number = (prompt("1: Rock, 2: Paper, 3: Scissors", ""));
     //accept words as inputs
     //simplify to lowercase
-    //simplify words into numbers 1,2,3
-    //convert into int
+    //convert choice into int 1,2,3
+    const humanChoice = (prompt("1: Rock, 2: Paper, 3: Scissors", "").toLowerCase());
+    if (humanChoice.includes("rock") || humanChoice.includes("1")){
+        console.log("you chose Rock");
+        return 1;
+    } else if (humanChoice.includes("paper") || humanChoice.includes("2")){
+        console.log("you chose Paper");
+        return 2;
+    } else {
+        console.log("you chose Scissors");
+        return 3;
+    }
 }
 
 function getComputerChoice() {
-    return Math.floor(Math.random() * 3) + 1;
+    //log computer choice as words
+    const computerChoice = Math.floor(Math.random() * 3) + 1;
+    
+    //log computer's choice
+    switch (computerChoice){
+        case 1:
+            console.log("computer chose Rock");
+            break;
+        case 2:
+            console.log("computer chose Paper");
+            break;
+        case 3:
+            console.log("computer chose Scissors");
+            break;
+    }
+    return computerChoice;
 }
 
 // logic to play a single round
 function playRound(humanChoice, computerChoice) {
-    //log player's choice
-    //log computer's choice
     //logic of which choice defeats what
+    //if same choice return p0 as tie
     //if 1 : 3, 1 wins
-    //else if bigger number : smaller number, bigger wins
+    //else if bigger number > smaller number, bigger wins
     //bigger number wins, except 1 wins against 3
-    //log who wins
+    //return who wins as p1 or p2
     //if human wins return p1 else return p2
-    console.log();
+    if (humanChoice === computerChoice){
+        return "p0";
+    } else if (humanChoice === 1 && computerChoice === 3){
+        return "p1";
+    } else if (humanChoice === 3 && computerChoice === 1){
+        return "p2";
+    } else if (humanChoice > computerChoice){
+        return "p1";
+    } else {
+        return "p2";
+    }
 }
 
-//function playGame contains 5 rounds
-//repeat round 5 times
 // logic to play a set of 5 round
+//function playGame contains 5 rounds
 function playGame() {
     let playerScore = 0;
     let computerScore = 0;
-    for (let i = 0; i < 4; i++) {
+//repeat round 5 times
+    for (let i = 0; i < 5; i++) {
         let humanChoice = getHumanChoice();
         let computerChoice = getComputerChoice();
         let roundScore = playRound(humanChoice,computerChoice);
-        //log who wins round
+//log who wins round
         if (roundScore === "p1") {
             playerScore++;
-        } else {
+            console.log(`You won the round. Score: ${playerScore} : ${computerScore}`);
+        } else if (roundScore === "p2"){
             computerScore++;
+            console.log(`Computer won the round. Score: ${playerScore} : ${computerScore}`);
+        }else {
+            console.log(`Tie! Score: ${playerScore} : ${computerScore}`);
         }
     }
     if (playerScore > computerScore) {
-        console.log("You Win!");
+        console.log(`Game Set. Score: ${playerScore} : ${computerScore}. You Win!`);
+    } else if (playerScore < computerScore){
+        console.log(`Game Set. Score: ${playerScore} : ${computerScore}. You Lose!`);
+    }
+    else {
+        console.log(`Game Set. Score: ${playerScore} : ${computerScore}. It's a tie!`);
     }
 }
-
-
-
-
-
-// move playRound inside playGame
-// repeat playRound 5 times
 
